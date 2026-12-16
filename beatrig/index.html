@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatRig | SoundBitch</title>
+<meta name="description" content="BeatRig turns an iPhone or iPad into a lighting desk. It sends Art-Net or sACN over Wi-Fi to a DMX node: patch fixtures from Open Fixture Library, run colour and movement effects on the beat, and trigger them from MIDI pads.">
+<meta property="og:title" content="BeatRig by SoundBitch">
+<meta property="og:description" content="DMX and Art-Net light control for iPhone and iPad. Effects on the beat, moving heads, MIDI pads.">
+<meta property="og:image" content="https://soundbitch.nz/img/beatrig/movement.jpg">
+<meta property="og:url" content="https://soundbitch.nz/beatrig/">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#161616;--line:#2a2a2a;--ink:#f2f2f2;--mute:#a8a8a8;--hi:#ffffff;--pink:#ff3d8b;--teal:#36e2c4;--blue:#2f9bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--hi)}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:#0b0b0bdd;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:18px}
+nav .brand img{width:34px;height:auto;filter:invert(1)}
+nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible,nav .links a[aria-current]{color:var(--hi)}
+.hero{padding:64px max(5vw,16px) 24px;max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .icon{width:84px;height:84px;border-radius:20px;display:block;margin-bottom:18px;box-shadow:0 10px 40px #2f9bff33}
+.hero .kicker{color:var(--blue);font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.hero h1{font-size:clamp(46px,9vw,96px);margin:6px 0 0}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:#ddd;max-width:40ch;margin:14px 0 26px}
+.hero .shot{box-shadow:0 30px 80px #2f9bff2e}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--hi);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--hi);color:#000}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff6;outline-offset:3px}
+.badge{display:inline-block;margin-top:18px;color:var(--mute);font-size:15px}
+.badge b{color:var(--teal);font-weight:500}
+.shot{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+section{max-width:1100px;margin:auto;padding:64px max(5vw,16px);scroll-margin-top:80px}
+section h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.lead{color:#ddd;max-width:62ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:20px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split.flip > :first-child{order:2}
+.split .shot{max-width:440px;justify-self:center;width:100%}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ticks li{padding-left:28px;position:relative;color:#ddd}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+ul.ticks b{color:var(--hi);font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gallery figure{margin:0}
+figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+figcaption b{color:var(--hi);font-weight:500}
+.wide .shot{border-radius:22px}
+.gallery figure.phone .shot{max-width:300px;margin:auto;border-radius:28px}
+.gallery figure.phone figcaption{max-width:300px;margin:8px auto 0}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.split.flip > :first-child{order:0}.hero .shot{max-width:440px}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}nav .links{gap:12px}nav .links a.hide-s{display:none}nav .links a{white-space:nowrap}}
+@media (max-width:420px){nav{gap:12px}nav .brand{font-size:15px;gap:8px}nav .brand img{width:28px}nav .links{gap:10px}nav .links a{font-size:14px}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="brand" href="/"><img src="../img/logo.png" alt="">SoundBitch</a>
+ <div class="links">
+  <a href="#live" class="hide-s">Live</a>
+  <a href="#screens" class="hide-s">Screens</a>
+  <a href="#get">Get it</a>
+  <a href="/#contact">Contact</a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div>
+  <img class="icon" src="../img/beatrig/icon.png" width="84" height="84" alt="BeatRig app icon">
+  <div class="kicker">iPhone &amp; iPad app by SoundBitch</div>
+  <h1>BeatRig</h1>
+  <p>A lighting desk in your pocket. BeatRig sends Art-Net or sACN over Wi-Fi to a DMX node, so you can patch your fixtures, run colour and movement effects on the beat, and fire them from a MIDI pad. All from one screen.</p>
+  <div class="btns">
+   <a class="btn solid" href="#get">Join the beta</a>
+   <a class="btn" href="#live">See what it does</a>
+  </div>
+  <div class="badge"><b>Now in beta</b> on TestFlight &middot; iOS and iPadOS 17 or later</div>
+ </div>
+ <a class="shot" href="../img/beatrig/live.jpg"><img src="../img/beatrig/live.jpg" width="900" height="1305" alt="BeatRig Live tab on iPad: Flash, Blackout and Stop FX, colour swatches, tempo at 128 BPM and the Rainbow effect running"></a>
+</header>
+
+<main>
+ <section id="how">
+  <h2>How it works</h2>
+  <p class="lead">No lighting desk to carry. Your iPhone or iPad talks to a DMX node over Wi-Fi, and the node drives your lights.</p>
+  <div class="cards">
+   <div class="card"><span class="step">1</span><h3>Patch your rig</h3><p>Add fixtures from the built-in profiles or thousands of real ones from Open Fixture Library, and set each one's universe and address.</p></div>
+   <div class="card"><span class="step">2</span><h3>Point it at a node</h3><p>Find Art-Net Nodes scans the network and fills in the IP. Any Art-Net or sACN node on the same Wi-Fi works.</p></div>
+   <div class="card"><span class="step">3</span><h3>Play the lights</h3><p>Pick a colour, start an effect, tap the tempo or let it follow the music. Flash and Blackout are always one tap away.</p></div>
+  </div>
+ </section>
+
+ <section id="live">
+  <div class="split">
+   <div>
+    <h2>Live, on the beat</h2>
+    <p class="lead">Everything you need mid-show is on one screen.</p>
+    <ul class="ticks">
+     <li><b>Colour effects:</b> Rainbow, Chase, Random, Alternate, Pulse and Strobe, with fade and spread.</li>
+     <li><b>Tempo</b> from tap, BPM steps, or <b>follow the music</b> through the microphone. Audio is analysed on the device and never recorded.</li>
+     <li><b>Flash, Blackout and Stop FX</b> are always at the top.</li>
+     <li><b>Pick your fixtures</b> one by one, or a whole universe at once.</li>
+     <li><b>Gobos</b> chosen by picture, and <b>atmosphere</b> controls for fog, haze and CO2 when they're patched.</li>
+     <li><b>Faders, scenes and a show:</b> faders labelled by function, looks you record and crossfade back to, and a show that steps through them by timer, tapped tempo or the music.</li>
+    </ul>
+   </div>
+   <a class="shot" href="../img/beatrig/faders.jpg"><img src="../img/beatrig/faders.jpg" width="900" height="1305" loading="lazy" alt="Faders tab: dimmer, red, green and blue faders moving with the rainbow effect, and a master fader"></a>
+  </div>
+ </section>
+
+ <section id="movement">
+  <h2>Moving heads, sorted</h2>
+  <p class="lead">Drag the XY pad to aim pan and tilt, or pick a shape and BeatRig moves every head in time with the music. Spread fans them out so they don't all point the same way.</p>
+  <div class="wide"><a class="shot" href="../img/beatrig/movement.jpg"><img src="../img/beatrig/movement.jpg" width="1200" height="886" loading="lazy" alt="Movement panel: XY pad, shape buttons from Horizontal to Ballyhoo with Figure 8 selected, size, loop length and reverse"></a></div>
+  <ul class="ticks" style="margin-top:24px">
+   <li><b>Nine shapes:</b> Horizontal, Vertical, Circle, Figure 8, Vertical 8, Diagonal, Square, Triangle and Ballyhoo.</li>
+   <li><b>Size, loop length and reverse</b>, so one pass of a shape takes 1 to 16 beats.</li>
+  </ul>
+ </section>
+
+ <section id="midi">
+  <div class="split flip">
+   <div>
+    <h2>Play it from a MIDI pad</h2>
+    <p class="lead">Plug in a USB pad or connect a Bluetooth MIDI controller, then teach BeatRig which pad does what.</p>
+    <ul class="ticks">
+     <li><b>MIDI Learn:</b> tap an action, press a pad or move a knob, done.</li>
+     <li><b>Toggle or Flash</b> for each pad: on until you press again, or only while you hold it.</li>
+     <li>Trigger <b>effects, movement shapes, colours, scenes, the show, tap tempo, Flash and Blackout</b>. Knobs and faders set the master and brightness.</li>
+     <li>Mappings stay on the device, so <b>your controller works with every rig</b> you save.</li>
+    </ul>
+   </div>
+   <a class="shot" href="../img/beatrig/midi.jpg"><img src="../img/beatrig/midi.jpg" width="900" height="1305" loading="lazy" alt="MIDI Controllers screen: colour effects and movement shapes mapped to pad notes, each set to Toggle or Flash"></a>
+  </div>
+ </section>
+
+ <section id="screens">
+  <h2>Set up once, play anywhere</h2>
+  <p class="lead">Patch your fixtures, check nothing overlaps, and save the whole rig under a name. Switch between venues in a couple of taps.</p>
+  <div class="gallery">
+   <figure><a class="shot" href="../img/beatrig/patch.jpg"><img src="../img/beatrig/patch.jpg" width="900" height="1305" loading="lazy" alt="Fixtures and Patch: 14 fixtures across two universes, from LED pars to moving heads"></a><figcaption><b>Fixtures &amp; Patch:</b> built-in profiles, Open Fixture Library, or import QLC+ and JSON files.</figcaption></figure>
+   <figure><a class="shot" href="../img/beatrig/channel-map.jpg"><img src="../img/beatrig/channel-map.jpg" width="900" height="1305" loading="lazy" alt="Channel Map: a grid of the 512 channels in universe 0, coloured by fixture and labelled by function"></a><figcaption><b>Channel Map:</b> every channel each fixture uses, universe by universe.</figcaption></figure>
+   <figure><a class="shot" href="../img/beatrig/setup.jpg"><img src="../img/beatrig/setup.jpg" width="900" height="1305" loading="lazy" alt="Setup: Art-Net output to a node, two universes at 40 Hz, sending"></a><figcaption><b>Setup:</b> Art-Net or sACN, up to 16 universes, node discovery and saved setups.</figcaption></figure>
+   <figure class="phone"><a class="shot" href="../img/beatrig/iphone-live.jpg"><img src="../img/beatrig/iphone-live.jpg" width="500" height="1087" loading="lazy" alt="BeatRig on iPhone: Flash, Blackout, colour swatches and tempo"></a><figcaption><b>On iPhone too:</b> the same controls, sized for one hand, with a tab bar at the bottom.</figcaption></figure>
+  </div>
+ </section>
+
+ <section id="safe">
+  <h2>Safe by design</h2>
+  <div class="cards">
+   <div class="card"><h3>Nothing starts by itself</h3><p>Effects never run when the app opens or a rig loads, and fog, haze and CO2 never fire at launch.</p></div>
+   <div class="card"><h3>Lasers stay off</h3><p>Lasers sit at their off value until you arm them, and they're never armed when the app starts.</p></div>
+   <div class="card"><h3>Fails safe</h3><p>If the app goes to the background or the screen locks, every machine stops and an off frame goes out at once. Blackout cuts everything.</p></div>
+  </div>
+ </section>
+
+ <section id="get">
+  <h2>Get BeatRig</h2>
+  <p class="lead">BeatRig is in beta on TestFlight for iPhone and iPad, on its way to the App Store. Want to try it on your rig? Get in touch and I'll send you an invite.</p>
+  <div class="cards">
+   <div class="card"><h3>You'll need</h3><p>An iPhone or iPad with iOS 17 or later, and an Art-Net or sACN node on the same Wi-Fi, such as an Enttec ODE, DMXking eDMX or an ESP32 Art-Net node.</p></div>
+   <div class="card"><h3>USB DMX?</h3><p>iOS doesn't allow USB-DMX interfaces like FTDI or Enttec Open DMX. Use a network node instead: they're cheap and work with most lighting software.</p></div>
+  </div>
+  <div class="btns" style="margin-top:26px"><a class="btn solid" href="/#contact">Ask to join the beta</a><a class="btn" href="/">More from SoundBitch</a></div>
+ </section>
+</main>
+
+<footer>&copy; <span id="y">2026</span> SoundBitch &middot; Wellington, New Zealand &middot; <a href="/">Home</a> &middot; <a href="../karaoke/">Karaoke Queue</a></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
