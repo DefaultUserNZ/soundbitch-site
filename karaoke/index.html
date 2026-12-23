@@ -9,51 +9,60 @@
 <meta property="og:description" content="Free karaoke software that works like a restaurant buzzer: scan, pick a song, get buzzed when you're up.">
 <meta property="og:image" content="https://soundbitch.nz/img/karaoke/join-screen.jpg">
 <meta property="og:url" content="https://soundbitch.nz/karaoke/">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0b;--panel:#161616;--line:#2a2a2a;--ink:#f2f2f2;--mute:#a8a8a8;--hi:#ffffff;--pink:#ff3d8b;--teal:#36e2c4}
+/* Hallmark · checked: 2026-12-23 · genre: atmospheric (inferred)
+ * layout kept: structural findings reported, not rebuilt
+ * built: the project · redesign: polish · v2.0.0 */
+:root{--bg:#0a0b0d;--panel:#15161a;--line:#292b30;--ink:#f0f1f4;--soft:#dcdde1;--mute:#a6a8ae;--hi:#f8f9fb;--on-hi:#0a0b0d;--shot:#050607;--pink:#ff3d8b;--teal:#36e2c4;--display:Oswald,Impact,sans-serif;--body:Inter,system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
 a{color:var(--hi)}
-h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0}
-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:#0b0b0bdd;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .brand{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:18px}
+h1,h2,h3{font-family:var(--display);min-width:0;overflow-wrap:break-word;text-wrap:balance;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0}
+p,li,figcaption{text-wrap:pretty}
+.nb{white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:4px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:18px}
 nav .brand img{width:34px;height:auto;filter:invert(1)}
-nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+nav .links a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap}
 nav .links a:hover,nav .links a:focus-visible,nav .links a[aria-current]{color:var(--hi)}
 .hero{padding:72px max(5vw,16px) 24px;max-width:1100px;margin:auto}
-.hero .kicker{color:var(--pink);font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
-.hero h1{font-size:clamp(46px,9vw,96px);margin:6px 0 0}
-.hero p{font-size:clamp(18px,2.4vw,22px);color:#ddd;max-width:46ch;margin:14px 0 26px}
+.hero h1{font-size:clamp(46px,9vw,96px);margin:8px 0 0}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:var(--soft);max-width:46ch;margin:16px 0 24px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--hi);text-decoration:none;font-weight:500}
-.btn.solid{background:var(--hi);color:#000}
-.btn:hover,.btn:focus-visible{outline:2px solid #fff6;outline-offset:3px}
-.shot{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;white-space:nowrap;border-radius:999px;border:1px solid var(--hi);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--hi);color:var(--on-hi)}
+.btn:hover{background:var(--line)}
+.btn.solid:hover{background:var(--soft)}
+.btn:active{transform:translateY(1px)}
+.shot{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--shot)}
 .shot img{display:block;width:100%;height:auto}
-.hero .shot{margin-top:40px;box-shadow:0 30px 80px #ff3d8b22}
+.hero .shot{margin-top:40px}
 section{max-width:1100px;margin:auto;padding:64px max(5vw,16px);scroll-margin-top:80px}
 section h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
-section > p.lead{color:#ddd;max-width:62ch;margin:0 0 28px}
+section > p.lead{color:var(--soft);max-width:62ch;margin:0 0 28px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
 .card h3{font-size:22px}
 .card p{margin:0;color:var(--mute)}
-.step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:20px}
-a.card:hover,a.card:focus-visible{border-color:var(--hi);outline:none}
+.step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--on-hi);font-family:var(--display);font-weight:700;font-size:20px}
+a.card:hover{border-color:var(--hi)}
+a.card:active{background:var(--line)}
 a.card .go{margin-top:auto;padding-top:8px;color:var(--hi);font-weight:500}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
 .split.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-.phones{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px}
+.phones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:520px}
 .phones .shot{border-radius:22px}
-ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-ul.ticks li{padding-left:28px;position:relative;color:#ddd}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{padding-left:28px;position:relative;color:var(--soft)}
 ul.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
 ul.ticks b{color:var(--hi);font-weight:500}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -61,15 +70,18 @@ ul.ticks b{color:var(--hi);font-weight:500}
 figcaption{color:var(--mute);font-size:15px;margin-top:8px}
 .gallery figure.wide{grid-column:1/-1}
 .portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;margin-top:16px}
-.portrait .note{color:#ddd}
+.portrait .note{color:var(--soft)}
 .portrait .note h3{font-size:22px;margin-bottom:8px}
-.gh{flex-direction:row;gap:22px;align-items:center;flex-wrap:wrap}
+.gh{flex-direction:row;gap:24px;align-items:center;flex-wrap:wrap}
 .gh svg{width:56px;height:56px;flex:none;fill:var(--hi)}
-.gh .url{font-family:ui-monospace,Menlo,monospace;font-size:18px;word-break:break-all}
+.gh .url{font-family:var(--mono);font-size:18px;word-break:break-all}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
-@media (max-width:820px){.split,.split.flip{grid-template-columns:1fr}.portrait{grid-template-columns:1fr 1fr}.portrait .note{grid-column:1/-1}}
-@media (max-width:560px){.gallery{grid-template-columns:1fr}nav .links{gap:12px}nav .links a.hide-s{display:none}nav .links a{white-space:nowrap}}
-@media (max-width:420px){nav{gap:12px}nav .brand{font-size:15px;gap:8px}nav .brand img{width:28px}nav .links{gap:10px}nav .links a{font-size:14px}}
+footer p{margin:0}
+footer .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+footer .foot-links a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+@media (max-width:820px){.split,.split.flip{grid-template-columns:minmax(0,1fr)}.portrait{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.portrait .note{grid-column:1/-1}}
+@media (max-width:560px){.gallery{grid-template-columns:minmax(0,1fr)}nav .links{gap:12px}nav .links a.hide-s{display:none}}
+@media (max-width:420px){nav{gap:12px}nav .brand{font-size:15px;gap:8px}nav .brand img{width:28px}nav .links{gap:12px}nav .links a{font-size:14px}}
 </style>
 </head>
 <body>
@@ -84,7 +96,6 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
 </nav>
 
 <header class="hero" id="top">
- <div class="kicker">Free software by SoundBitch</div>
  <h1>Karaoke Queue</h1>
  <p>Karaoke requests that work like a restaurant buzzer. Singers scan a QR code, pick a song on their phone and see their place in line. When the DJ loads their song, their phone buzzes. Free for any karaoke host, on Mac, Windows or Docker.</p>
  <div class="btns">
@@ -98,11 +109,11 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
 <main>
  <section id="how">
   <h2>How it works</h2>
-  <p class="lead">No paper slips, and nothing for singers to install. Everything runs on the DJ's computer and the venue's Wi-Fi.</p>
+  <p class="lead">No paper slips, and nothing for singers to install. Everything runs on the DJ’s computer and the venue’s <span class="nb">Wi-Fi</span>.</p>
   <div class="cards">
-   <div class="card"><span class="step">1</span><h3>Scan and pick</h3><p>Singers scan the QR code on the big screen, join the Wi-Fi and search the songbook by song or artist.</p></div>
-   <div class="card"><span class="step">2</span><h3>Wait anywhere</h3><p>Their phone shows their place in line and roughly how long until they're up. Grab a drink, keep the page open.</p></div>
-   <div class="card"><span class="step">3</span><h3>Buzz, you're up</h3><p>When the DJ loads their song the phone vibrates, their name goes up on screen with a countdown, and the lyrics roll.</p></div>
+   <div class="card"><span class="step">1</span><h3>Scan and pick</h3><p>Singers scan the QR code on the big screen, join the <span class="nb">Wi-Fi</span> and search the songbook by song or artist.</p></div>
+   <div class="card"><span class="step">2</span><h3>Wait anywhere</h3><p>Their phone shows their place in line and roughly how long until they’re up. Grab a drink, keep the page open.</p></div>
+   <div class="card"><span class="step">3</span><h3>Buzz, you’re up</h3><p>When the DJ loads their song the phone vibrates, their name goes up on screen with a countdown, and the lyrics roll.</p></div>
   </div>
  </section>
 
@@ -110,13 +121,13 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
   <div class="split">
    <div>
     <h2>For singers</h2>
-    <p class="lead">A songbook in their pocket, built from every song on the DJ's drive.</p>
+    <p class="lead">A songbook in their pocket, built from every song on the DJ’s drive.</p>
     <ul class="ticks">
-     <li><b>Search thousands of songs</b> by title or artist, or browse an artist's songs.</li>
+     <li><b>Search thousands of songs</b> by title or artist, or browse an artist’s songs.</li>
      <li><b>A live ticket</b> with place in line and an estimated wait time.</li>
-     <li><b>A buzz on their phone</b> when the DJ loads their song, and a heads-up when they're next.</li>
+     <li><b>A buzz on their phone</b> when the DJ loads their song, and a heads-up when they’re next.</li>
      <li>Change their mind? <b>Cancel</b> from the same screen.</li>
-     <li>If the DJ can't play a song, <b>they're told straight away</b>, with the DJ's note.</li>
+     <li>If the DJ can’t play a song, <b>they’re told straight away</b>, with the DJ’s note.</li>
      <li><b>Easy on the battery</b>: idle phones go to sleep after 30 minutes and wake with one tap.</li>
     </ul>
    </div>
@@ -129,17 +140,17 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
 
  <section id="dj">
   <div class="split flip">
-   <a class="shot" href="../img/karaoke/dj-console.jpg"><img src="../img/karaoke/dj-console.jpg" width="1372" height="882" loading="lazy" alt="The DJ console: now singing card with play controls and a live lyrics preview, the request queue, and the join QR code"></a>
+   <a class="shot" href="../img/karaoke/dj-console.jpg"><img src="../img/karaoke/dj-console.jpg" width="1356" height="826" loading="lazy" alt="The DJ console: now singing card with play controls and a live lyrics preview, the request queue, and the join QR code"></a>
    <div>
     <h2>For the DJ or host</h2>
     <p class="lead">One console runs the night.</p>
     <ul class="ticks">
      <li><b>Accept, decline and reorder</b> requests as they come in, with an optional note when you decline.</li>
      <li><b>Load</b> a song and it plays, with play, pause, seek and volume to hand.</li>
-     <li><b>Live lyrics preview</b> of what's on the big screen.</li>
+     <li><b>Live lyrics preview</b> of what’s on the big screen.</li>
      <li><b>Choose the sound output</b>, from the laptop speakers to a USB or HDMI interface.</li>
      <li><b>Scan any drive or folder</b>: MP3+CDG, zipped CDG and MP4 karaoke tracks.</li>
-     <li>Add your <b>logo, venue name, Wi-Fi details</b> and a message to every singer.</li>
+     <li>Add your <b>logo, venue name, <span class="nb">Wi-Fi</span> details</b> and a message to every singer.</li>
      <li><b>See every connected phone</b> and drop idle ones, with a phone timeout you set.</li>
     </ul>
    </div>
@@ -150,7 +161,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
   <h2>On the big screen</h2>
   <p class="lead">A built-in player puts the lyrics on a second screen, or several. Between songs, the screens switch to the join screen, so the next singers can scan in.</p>
   <div class="gallery">
-   <figure><a class="shot" href="../img/karaoke/countdown.jpg"><img src="../img/karaoke/countdown.jpg" width="1600" height="900" loading="lazy" alt="Player screen: Get ready, the singer's name, their song and a big countdown"></a><figcaption>Load a song: the singer's name and a countdown, then it plays.</figcaption></figure>
+   <figure><a class="shot" href="../img/karaoke/countdown.jpg"><img src="../img/karaoke/countdown.jpg" width="1600" height="900" loading="lazy" alt="Player screen: Get ready, the singer's name, their song and a big countdown"></a><figcaption>Load a song: the singer’s name and a countdown, then it plays.</figcaption></figure>
    <figure><a class="shot" href="../img/karaoke/lyrics.jpg"><img src="../img/karaoke/lyrics.jpg" width="1600" height="900" loading="lazy" alt="Player screen: karaoke lyrics with the colour wipe"></a><figcaption>CD+G lyrics with the colour wipe, in sync on every screen.</figcaption></figure>
   </div>
   <div class="portrait">
@@ -158,7 +169,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
    <a class="shot" href="../img/karaoke/countdown-portrait.jpg"><img src="../img/karaoke/countdown-portrait.jpg" width="787" height="1400" loading="lazy" alt="The countdown screen on a portrait screen"></a>
    <div class="note">
     <h3>Any screen, any way up</h3>
-    <p>Every screen sizes itself to the display it's on, from 720p to 4K, landscape or turned on its side. Everything fits, with nothing to scroll.</p>
+    <p>Every screen sizes itself to the display it’s on, from 720p to 4K, landscape or turned on its side. Everything fits, with nothing to scroll.</p>
    </div>
   </div>
  </section>
@@ -166,12 +177,12 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
  <section id="runs">
   <h2>Runs on</h2>
   <div class="cards">
-   <div class="card"><h3>Mac</h3><p>An app for the DJ's laptop. Opens the player full screen on the second display by itself.</p><p>Apple Silicon Mac? <a href="https://testflight.apple.com/join/m165H9p7">Join the Mac App Store beta on TestFlight</a>. Intel Macs use the download from GitHub.</p></div>
+   <div class="card"><h3>Mac</h3><p>An app for the DJ’s laptop. Opens the player full screen on the second display by itself.</p><p>Apple Silicon Mac? <a href="https://testflight.apple.com/join/m165H9p7">Join the Mac App Store beta on TestFlight</a>. Intel Macs use the download from GitHub.</p></div>
    <div class="card"><h3>Windows</h3><p>The same app for a Windows PC or laptop.</p></div>
    <div class="card"><h3>Docker</h3><p>For an always-on PC, server or NAS. Phones and screens connect from anywhere on the venue network.</p></div>
   </div>
   <p class="lead" style="margin-top:22px">Current version: <b>1.3.11</b>. <a href="https://github.com/DefaultUserNZ/karaoke-queue/releases/latest">Download free for Mac, Windows or Docker</a>.</p>
-  <p class="lead">No internet connection needed on the night. Singers only need the venue Wi-Fi and their phone's camera.</p>
+  <p class="lead">No internet connection needed on the night. Singers only need the venue <span class="nb">Wi-Fi</span> and their phone’s camera.</p>
  </section>
 
  <section id="github">
@@ -193,7 +204,11 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:ce
  </section>
 </main>
 
-<footer>&copy; <span id="y">2026</span> SoundBitch &middot; Wellington, New Zealand &middot; <a href="/">Home</a> &middot; <a href="privacy/">Privacy</a></footer>
+<footer>
+ <p>&copy; <span id="y">2026</span> SoundBitch, Wellington, New Zealand</p>
+ <p class="foot-links"><a href="/">Home</a>
+  <a href="privacy/">Privacy</a></p>
+</footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
