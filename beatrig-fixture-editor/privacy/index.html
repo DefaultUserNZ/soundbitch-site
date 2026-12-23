@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatRig Fixture Editor privacy policy | SoundBitch</title>
+<meta name="description" content="BeatRig Fixture Editor collects no personal information: no accounts, analytics, ads or tracking.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#161616;--line:#2a2a2a;--ink:#f2f2f2;--mute:#a8a8a8;--hi:#ffffff;--pink:#ff3d8b;--teal:#36e2c4;--blue:#2f9bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--hi)}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:#0b0b0bdd;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:18px}
+nav .brand img{width:34px;height:auto;filter:invert(1)}
+nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible,nav .links a[aria-current]{color:var(--hi)}
+.hero{padding:64px max(5vw,16px) 24px;max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .icon{width:84px;height:84px;border-radius:20px;display:block;margin-bottom:18px;box-shadow:0 10px 40px #2f9bff33}
+.hero .kicker{color:var(--blue);font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.hero h1{font-size:clamp(46px,9vw,96px);margin:6px 0 0}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:#ddd;max-width:40ch;margin:14px 0 26px}
+.hero .shot{box-shadow:0 30px 80px #2f9bff2e}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--hi);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--hi);color:#000}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff6;outline-offset:3px}
+.badge{display:inline-block;margin-top:18px;color:var(--mute);font-size:15px}
+.badge b{color:var(--teal);font-weight:500}
+.shot{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+section{max-width:1100px;margin:auto;padding:64px max(5vw,16px);scroll-margin-top:80px}
+section h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.lead{color:#ddd;max-width:62ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:20px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split.flip > :first-child{order:2}
+.split .shot{max-width:440px;justify-self:center;width:100%}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ticks li{padding-left:28px;position:relative;color:#ddd}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+ul.ticks b{color:var(--hi);font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gallery figure{margin:0}
+figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+figcaption b{color:var(--hi);font-weight:500}
+.wide .shot{border-radius:22px}
+.gallery figure.phone .shot{max-width:300px;margin:auto;border-radius:28px}
+.gallery figure.phone figcaption{max-width:300px;margin:8px auto 0}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.split.flip > :first-child{order:0}.hero .shot{max-width:440px}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}nav .links{gap:12px}nav .links a.hide-s{display:none}nav .links a{white-space:nowrap}}
+@media (max-width:420px){nav{gap:12px}nav .brand{font-size:15px;gap:8px}nav .brand img{width:28px}nav .links{gap:10px}nav .links a{font-size:14px}}
+</style>
+<style>
+.doc{max-width:760px;margin:auto;padding:56px max(5vw,16px) 64px}
+.doc h1{font-size:clamp(36px,7vw,60px);margin:0 0 8px}
+.doc .kicker{color:var(--blue);font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.doc h2{font-size:24px;margin:34px 0 8px}
+.doc p,.doc li{color:#ddd}
+.doc .muted{color:var(--mute);font-size:15px}
+.doc ul{padding-left:22px}
+</style>
+</head>
+<body>
+<nav>
+ <a class="brand" href="/"><img src="../../img/logo.png" alt="">SoundBitch</a>
+ <div class="links">
+  <a href="/beatrig/">BeatRig</a>
+  <a href="/#contact">Contact</a>
+  <a href="../privacy/" aria-current="page">Privacy</a>
+ </div>
+</nav>
+<main class="doc">
+<div class="kicker">BeatRig Fixture Editor</div>
+<h1>Privacy policy</h1>
+<p class="muted">Last updated 23 December 2026</p>
+<p>BeatRig Fixture Editor is a Mac app for making lighting fixture files, by SoundBitch in Wellington, New Zealand. <b>It does not collect any personal information.</b> There are no accounts, no analytics, no advertising and no tracking, and nothing you do in the app is sent to SoundBitch.</p>
+
+<h2>What stays on your Mac</h2>
+<p>Your fixtures and gobo images are kept in the folder you choose, and your settings stay on your Mac. The app can only open files and folders you pick.</p>
+
+<h2>Fixture searches</h2>
+<p>If you search <a href="https://open-fixture-library.org">Open Fixture Library</a>, your search words and any fixture you import are requested from its website. Like any website, it can see your IP address, under its own privacy policy. Nothing is sent unless you search.</p>
+
+<h2>Testing with real lights</h2>
+<p>If you connect to DMX over Art-Net, the app looks for Art-Net devices on your own network and sends lighting data to them. That traffic stays on your network. USB DMX goes only to the interface you plug in.</p>
+
+<h2>Sharing and exporting</h2>
+<p>AirDrop sends a fixture only to the device you pick, and exported files go only where you save them. A fixture file includes what you typed into it, such as the author name. If you write a rekordbox fixture request, the app doesn't send it; you choose whether to post it yourself.</p>
+
+<h2>Children</h2>
+<p>BeatRig Fixture Editor doesn't collect information from anyone, including children.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date. Questions? <a href="/#contact">Contact SoundBitch</a>.</p>
+</main>
+<footer>&copy; <span id="y">2026</span> SoundBitch &middot; Wellington, New Zealand &middot; <a href="/">Home</a> &middot; <a href="/beatrig/">BeatRig</a></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
