@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatRig Fixture Editor | SoundBitch</title>
+<meta name="description" content="BeatRig Fixture Editor is a Mac app for making DMX lighting fixture files. Paste a DMX chart, see what every value does, test it on the real light and AirDrop it to BeatRig.">
+<meta property="og:title" content="BeatRig Fixture Editor by SoundBitch">
+<meta property="og:description" content="Make DMX fixture files on your Mac: paste a chart, see every colour and gobo, then AirDrop it to BeatRig. Coming soon to the Mac App Store.">
+<meta property="og:image" content="https://soundbitch.nz/img/beatrig-fixture-editor/gobos.jpg">
+<meta property="og:url" content="https://soundbitch.nz/beatrig-fixture-editor/">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#161616;--line:#2a2a2a;--ink:#f2f2f2;--mute:#a8a8a8;--hi:#ffffff;--pink:#ff3d8b;--teal:#36e2c4;--blue:#2f9bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--hi)}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;margin:0}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:#0b0b0bdd;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:18px}
+nav .brand img{width:34px;height:auto;filter:invert(1)}
+nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible,nav .links a[aria-current]{color:var(--hi)}
+.hero{padding:64px max(5vw,16px) 24px;max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .icon{width:84px;height:84px;border-radius:20px;display:block;margin-bottom:18px;box-shadow:0 10px 40px #2f9bff33}
+.hero .kicker{color:var(--blue);font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.hero h1{font-size:clamp(46px,9vw,96px);margin:6px 0 0}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:#ddd;max-width:40ch;margin:14px 0 26px}
+.hero .shot{box-shadow:0 30px 80px #2f9bff2e}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--hi);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--hi);color:#000}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff6;outline-offset:3px}
+.badge{display:inline-block;margin-top:18px;color:var(--mute);font-size:15px}
+.badge b{color:var(--teal);font-weight:500}
+.shot{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
+.shot img{display:block;width:100%;height:auto}
+section{max-width:1100px;margin:auto;padding:64px max(5vw,16px);scroll-margin-top:80px}
+section h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.lead{color:#ddd;max-width:62ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-weight:700;font-size:20px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split.flip > :first-child{order:2}
+.split .shot{max-width:440px;justify-self:center;width:100%}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ticks li{padding-left:28px;position:relative;color:#ddd}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+ul.ticks b{color:var(--hi);font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gallery figure{margin:0}
+figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+figcaption b{color:var(--hi);font-weight:500}
+.wide .shot{border-radius:22px}
+.gallery figure.phone .shot{max-width:300px;margin:auto;border-radius:28px}
+.gallery figure.phone figcaption{max-width:300px;margin:8px auto 0}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.split.flip > :first-child{order:0}.hero .shot{max-width:440px}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}nav .links{gap:12px}nav .links a.hide-s{display:none}nav .links a{white-space:nowrap}}
+@media (max-width:420px){nav{gap:12px}nav .brand{font-size:15px;gap:8px}nav .brand img{width:28px}nav .links{gap:10px}nav .links a{font-size:14px}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="brand" href="/"><img src="../img/logo.png" alt="">SoundBitch</a>
+ <div class="links">
+  <a href="#how" class="hide-s">How it works</a>
+  <a href="#screens" class="hide-s">Screens</a>
+  <a href="../beatrig/">BeatRig</a>
+  <a href="/#contact">Contact</a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div>
+  <img class="icon" src="../img/beatrig-fixture-editor/icon.png" width="84" height="84" alt="BeatRig Fixture Editor app icon">
+  <div class="kicker">Mac app by SoundBitch</div>
+  <h1 style="font-size:clamp(42px,6.4vw,72px)">BeatRig Fixture Editor</h1>
+  <p>Got a light your software doesn't know? Make its fixture file yourself. Paste the DMX chart from the manual, see what every value does, then AirDrop it to BeatRig.</p>
+  <div class="btns">
+   <a class="btn solid" href="#how">See how it works</a>
+   <a class="btn" href="../beatrig/">BeatRig for iPhone &amp; iPad</a>
+  </div>
+  <div class="badge"><b>Coming soon to the Mac App Store</b> &middot; Free &middot; macOS 15 or later</div>
+ </div>
+ <a class="shot" href="../img/beatrig-fixture-editor/gobos.jpg"><img src="../img/beatrig-fixture-editor/gobos.jpg" width="1600" height="1000" alt="Gobo wheel channel: a preview of the beam showing stars, the gobo wheel turned to that slot, and the DMX range for each gobo"></a>
+</header>
+
+<main>
+ <section id="how">
+  <h2>How it works</h2>
+  <p class="lead">A fixture file tells lighting software what each DMX channel on a light does. This makes one without typing every range by hand.</p>
+  <div class="cards">
+   <div class="card"><span class="step">1</span><h3>Start fast</h3><p>Paste a DMX chart from a manual or spreadsheet, begin with a template, or import a fixture from Open Fixture Library.</p></div>
+   <div class="card"><span class="step">2</span><h3>Check every value</h3><p>Drag a slider and watch the beam, colour, gobo, iris, dimmer and strobe change, so mistakes are easy to see.</p></div>
+   <div class="card"><span class="step">3</span><h3>Use it</h3><p>Test it on the real light, then save it as a .qxf file or AirDrop it straight to BeatRig on your iPhone or iPad.</p></div>
+  </div>
+ </section>
+
+ <section id="chart">
+  <h2>Paste a chart, get a fixture</h2>
+  <p class="lead">Copy the channel table out of the manual, Excel or Numbers. The channels, ranges, colours and presets are filled in for you, ready to check.</p>
+  <div class="wide"><a class="shot" href="../img/beatrig-fixture-editor/chart.jpg"><img src="../img/beatrig-fixture-editor/chart.jpg" width="1600" height="1000" loading="lazy" alt="Paste DMX Chart: a nine-channel chart as text on the left, and the channels it makes on the right, from pan and tilt to prism"></a></div>
+ </section>
+
+ <section id="wheels">
+  <div class="split">
+   <div>
+    <h2>See what each value does</h2>
+    <p class="lead">No more guessing what DMX 44 means.</p>
+    <ul class="ticks">
+     <li><b>Colour and gobo wheels</b> turn to the right slot, or stop between two for split colours.</li>
+     <li><b>Your own gobo pictures</b>, shown in the beam.</li>
+     <li><b>Fine channels, modes and multiple heads</b> for lights that need more detail.</li>
+     <li><b>Split a range evenly</b>, and name ranges from ready-made lists.</li>
+     <li><b>Checks</b> find overlaps, gaps and missing pictures before your show does.</li>
+    </ul>
+   </div>
+   <a class="shot" style="max-width:none" href="../img/beatrig-fixture-editor/colours.jpg"><img src="../img/beatrig-fixture-editor/colours.jpg" width="1600" height="1000" loading="lazy" alt="Colour wheel channel at DMX value 44: a blue beam, the wheel turned to blue, and a colour bar of every range"></a>
+  </div>
+ </section>
+
+ <section id="screens">
+  <h2>From first draft to finished</h2>
+  <div class="gallery" style="margin-top:24px">
+   <figure><a class="shot" href="../img/beatrig-fixture-editor/templates.jpg"><img src="../img/beatrig-fixture-editor/templates.jpg" width="1600" height="1000" loading="lazy" alt="Templates: LED pars, moving heads, scanner, pixel bar, strobe, hazer, dimmer and blank"></a><figcaption><b>Templates:</b> pick the closest match, then edit it.</figcaption></figure>
+   <figure><a class="shot" href="../img/beatrig-fixture-editor/overview.jpg"><img src="../img/beatrig-fixture-editor/overview.jpg" width="1600" height="1000" loading="lazy" alt="Overview of a moving head: its details, colour wheel and gobo wheel"></a><figcaption><b>Overview:</b> the whole fixture at a glance, wheels included.</figcaption></figure>
+  </div>
+  <div class="wide gallery" style="grid-template-columns:1fr;margin-top:20px">
+   <figure><a class="shot" href="../img/beatrig-fixture-editor/check.jpg"><img src="../img/beatrig-fixture-editor/check.jpg" width="1600" height="1000" loading="lazy" alt="Check Against DMX Chart: four differences between the manual and the fixture, each with a tick box"></a><figcaption><b>Check against the manual:</b> paste its chart and choose which differences to fix.</figcaption></figure>
+  </div>
+ </section>
+
+ <section id="share">
+  <h2>Works with your gear</h2>
+  <div class="cards">
+   <div class="card"><h3>BeatRig</h3><p>AirDrop a fixture to your iPhone or iPad and patch it in <a href="../beatrig/">BeatRig</a>.</p></div>
+   <div class="card"><h3>The real light</h3><p>Send DMX over Art-Net or a supported USB DMX interface, and check each value on the fixture itself.</p></div>
+   <div class="card"><h3>Other software</h3><p>Export GDTF for other consoles, or write a fixture request for rekordbox lighting.</p></div>
+  </div>
+ </section>
+
+ <section id="get">
+  <h2>Get the Fixture Editor</h2>
+  <p class="lead">It'll be free on the Mac App Store, for Macs with macOS 15 or later. No account, no ads, no tracking. The download link will be here when it's out.</p>
+  <div class="btns"><a class="btn solid" href="/#contact">Ask a question</a><a class="btn" href="/">More from SoundBitch</a></div>
+ </section>
+</main>
+
+<footer>&copy; <span id="y">2026</span> SoundBitch &middot; Wellington, New Zealand &middot; <a href="/">Home</a> &middot; <a href="../beatrig/">BeatRig</a> &middot; <a href="privacy/">Privacy</a> &middot; <a href="../karaoke/">Karaoke Queue</a><br>rekordbox is a trademark of its owner. This app isn't made or endorsed by the makers of other lighting software.</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
